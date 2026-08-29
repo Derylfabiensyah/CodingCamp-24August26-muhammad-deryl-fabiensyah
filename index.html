@@ -18,35 +18,141 @@
 </head>
 <body>
 
-  <!-- ═══════════════════════════════════════════ -->
-  <!-- HEADER: Clock, Greeting, Theme Toggle       -->
-  <!-- ═══════════════════════════════════════════ -->
-  <header class="header">
-    <div class="header-top">
-      <div class="date-display">
-        <span id="current-date"></span>
-      </div>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode">
+  <div class="dashboard-wrapper">
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- TOP CARD: Clock, Date, Greeting, Theme      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="card header-card">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
         <i class="fa-solid fa-moon" id="theme-icon"></i>
       </button>
+
+      <div class="clock-display">
+        <span id="current-time">00:00:00</span>
+      </div>
+
+      <div class="date-display">
+        <span id="current-date">Tuesday, January 27, 2026</span>
+      </div>
+
+      <div class="greeting-display">
+        <span id="greeting-text">Good Morning</span>
+        <span class="greeting-comma">, </span>
+        <span class="greeting-name" id="greeting-name" title="Click to edit your name">Sahabat</span>
+        <button class="edit-name-btn" id="edit-name-btn" aria-label="Edit name" title="Edit name">
+          <i class="fa-solid fa-pen"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- MAIN GRID (LEFT & RIGHT COLUMNS)            -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="dashboard-grid">
+
+      <!-- ── LEFT COLUMN ── -->
+      <div class="grid-col left-col">
+
+        <!-- 1. Focus Timer Card -->
+        <section class="card timer-card">
+          <h2 class="card-title text-center">Focus Timer</h2>
+
+          <div class="timer-countdown-wrap">
+            <span class="timer-countdown" id="timer-countdown">25:00</span>
+          </div>
+
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="timer-start-btn">Start</button>
+            <button class="btn btn-secondary" id="timer-pause-btn" disabled>Stop</button>
+            <button class="btn btn-secondary" id="timer-reset-btn">Reset</button>
+          </div>
+
+          <!-- Presets & Custom Duration -->
+          <div class="timer-presets-row">
+            <span class="preset-label">Presets:</span>
+            <button class="preset-btn" data-minutes="5">5m</button>
+            <button class="preset-btn" data-minutes="15">15m</button>
+            <button class="preset-btn active" data-minutes="25">25m</button>
+            <button class="preset-btn" data-minutes="50">50m</button>
+          </div>
+
+          <div class="timer-custom-row">
+            <input type="number" id="custom-minutes" min="1" max="120" placeholder="Custom min" autocomplete="off">
+            <button class="btn btn-small btn-secondary" id="custom-set-btn">Set</button>
+          </div>
+        </section>
+
+        <!-- 2. Quick Links Card -->
+        <section class="card links-card">
+          <h2 class="card-title">Quick Links</h2>
+
+          <!-- Inline Add Link Form -->
+          <div class="links-inline-form">
+            <input type="text" id="link-name-input" placeholder="Link name" maxlength="25" autocomplete="off">
+            <input type="text" id="link-url-input" placeholder="URL" autocomplete="off">
+            <button class="btn btn-primary" id="link-add-btn">Add Link</button>
+          </div>
+
+          <!-- Quick Links List (Pill Buttons) -->
+          <div class="links-pills-wrap" id="links-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ── RIGHT COLUMN ── -->
+      <div class="grid-col right-col">
+
+        <!-- 3. Tasks Card -->
+        <section class="card tasks-card">
+          <div class="tasks-card-header">
+            <h2 class="card-title">Tasks</h2>
+            <span class="task-counter" id="task-counter">0 tasks left</span>
+          </div>
+
+          <!-- Add Task Input Row -->
+          <div class="task-input-row">
+            <input type="text" id="todo-input" placeholder="Add a new task..." maxlength="100" autocomplete="off">
+            <button class="btn btn-primary" id="todo-add-btn">Add</button>
+          </div>
+
+          <!-- Duplicate Warning -->
+          <div class="todo-warning" id="todo-warning">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span>Task already exists!</span>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="todo-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+          </div>
+
+          <!-- Tasks List -->
+          <ul class="todo-list" id="todo-list">
+            <!-- Tasks rendered by JS -->
+          </ul>
+
+          <!-- Empty State -->
+          <div class="todo-empty" id="todo-empty">
+            <i class="fa-regular fa-clipboard"></i>
+            <p>No tasks yet. Add one above!</p>
+          </div>
+        </section>
+
+      </div>
+
     </div>
 
-    <div class="clock-display">
-      <span id="current-time">00:00:00</span>
-    </div>
-
-    <div class="greeting-display">
-      <span id="greeting-text">Good Morning,</span>
-      <span class="greeting-name" id="greeting-name" title="Click to edit your name">Sahabat</span>
-      <button class="edit-name-btn" id="edit-name-btn" aria-label="Edit name">
-        <i class="fa-solid fa-pen"></i>
-      </button>
-    </div>
-
-    <!-- Name Edit Modal -->
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- NAME EDIT MODAL                             -->
+    <!-- ═══════════════════════════════════════════ -->
     <div class="name-modal-overlay" id="name-modal-overlay">
       <div class="name-modal">
-        <h3>✏️ Edit Your Name</h3>
+        <h3>Edit Your Name</h3>
         <input type="text" id="name-input" placeholder="Enter your name..." maxlength="30" autocomplete="off">
         <div class="name-modal-actions">
           <button class="btn btn-secondary" id="name-cancel-btn">Cancel</button>
@@ -54,164 +160,22 @@
         </div>
       </div>
     </div>
-  </header>
 
-  <!-- ═══════════════════════════════════════════ -->
-  <!-- MAIN DASHBOARD GRID                         -->
-  <!-- ═══════════════════════════════════════════ -->
-  <main class="dashboard">
-
-    <!-- LEFT COLUMN -->
-    <div class="dashboard-left">
-
-      <!-- ── Pomodoro Focus Timer Card ── -->
-      <section class="card timer-card">
-        <div class="card-header">
-          <h2><i class="fa-solid fa-clock"></i> Focus Timer</h2>
-          <span class="timer-status" id="timer-status">Ready</span>
-        </div>
-
-        <!-- Timer Display -->
-        <div class="timer-display">
-          <div class="timer-ring" id="timer-ring">
-            <svg viewBox="0 0 200 200">
-              <circle class="timer-ring-bg" cx="100" cy="100" r="90"></circle>
-              <circle class="timer-ring-progress" id="timer-ring-progress" cx="100" cy="100" r="90"></circle>
-            </svg>
-            <span class="timer-countdown" id="timer-countdown">25:00</span>
-          </div>
-        </div>
-
-        <!-- Timer Controls -->
-        <div class="timer-controls">
-          <button class="btn btn-primary" id="timer-start-btn">
-            <i class="fa-solid fa-play"></i> Start
-          </button>
-          <button class="btn btn-warning" id="timer-pause-btn" disabled>
-            <i class="fa-solid fa-pause"></i> Pause
-          </button>
-          <button class="btn btn-secondary" id="timer-reset-btn">
-            <i class="fa-solid fa-rotate-right"></i> Reset
-          </button>
-        </div>
-
-        <!-- Preset Buttons -->
-        <div class="timer-presets">
-          <span class="preset-label">Presets:</span>
-          <button class="preset-btn" data-minutes="5">5m</button>
-          <button class="preset-btn" data-minutes="15">15m</button>
-          <button class="preset-btn active" data-minutes="25">25m</button>
-          <button class="preset-btn" data-minutes="50">50m</button>
-        </div>
-
-        <!-- Custom Duration Input -->
-        <div class="timer-custom">
-          <input type="number" id="custom-minutes" min="1" max="120" placeholder="Custom (min)" autocomplete="off">
-          <button class="btn btn-small" id="custom-set-btn">Set</button>
-        </div>
-      </section>
-
-      <!-- ── Quick Links Card ── -->
-      <section class="card links-card">
-        <div class="card-header">
-          <h2><i class="fa-solid fa-link"></i> Quick Links</h2>
-          <button class="btn btn-small btn-primary" id="add-link-btn">
-            <i class="fa-solid fa-plus"></i> Add
-          </button>
-        </div>
-
-        <div class="links-grid" id="links-grid">
-          <!-- Quick links rendered by JS -->
-        </div>
-      </section>
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- TOAST NOTIFICATION                          -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="toast" id="toast">
+      <span id="toast-message"></span>
     </div>
 
-    <!-- RIGHT COLUMN -->
-    <div class="dashboard-right">
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- FOOTER                                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <footer class="dashboard-footer">
+      <p>Life Dashboard &copy; 2026 — Muhammad Deryl Fabiensyah</p>
+    </footer>
 
-      <!-- ── To-Do List Card ── -->
-      <section class="card todo-card">
-        <div class="card-header">
-          <h2><i class="fa-solid fa-list-check"></i> To-Do List</h2>
-          <span class="task-counter" id="task-counter">0 tasks left</span>
-        </div>
-
-        <!-- Add Task Form -->
-        <div class="todo-input-group">
-          <input type="text" id="todo-input" placeholder="What needs to be done?" maxlength="100" autocomplete="off">
-          <button class="btn btn-primary" id="todo-add-btn">
-            <i class="fa-solid fa-plus"></i> Add
-          </button>
-        </div>
-
-        <!-- Duplicate Warning -->
-        <div class="todo-warning" id="todo-warning">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-          <span>Task already exists!</span>
-        </div>
-
-        <!-- Filter Tabs -->
-        <div class="todo-filters">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="active">Active</button>
-          <button class="filter-btn" data-filter="completed">Completed</button>
-        </div>
-
-        <!-- Task List -->
-        <ul class="todo-list" id="todo-list">
-          <!-- Tasks rendered by JS -->
-        </ul>
-
-        <!-- Empty State -->
-        <div class="todo-empty" id="todo-empty">
-          <i class="fa-regular fa-clipboard"></i>
-          <p>No tasks yet. Add one above!</p>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <!-- ═══════════════════════════════════════════ -->
-  <!-- ADD LINK MODAL                              -->
-  <!-- ═══════════════════════════════════════════ -->
-  <div class="modal-overlay" id="link-modal-overlay">
-    <div class="modal">
-      <div class="modal-header">
-        <h3><i class="fa-solid fa-link"></i> Add Quick Link</h3>
-        <button class="modal-close" id="link-modal-close">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="form-group">
-          <label for="link-name-input">Website Name</label>
-          <input type="text" id="link-name-input" placeholder="e.g. Google" maxlength="30" autocomplete="off">
-        </div>
-        <div class="form-group">
-          <label for="link-url-input">Website URL</label>
-          <input type="url" id="link-url-input" placeholder="e.g. https://google.com" autocomplete="off">
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" id="link-cancel-btn">Cancel</button>
-        <button class="btn btn-primary" id="link-save-btn">
-          <i class="fa-solid fa-plus"></i> Add Link
-        </button>
-      </div>
-    </div>
   </div>
-
-  <!-- ═══════════════════════════════════════════ -->
-  <!-- TOAST NOTIFICATION                          -->
-  <!-- ═══════════════════════════════════════════ -->
-  <div class="toast" id="toast">
-    <span id="toast-message"></span>
-  </div>
-
-  <!-- ═══════════════════════════════════════════ -->
-  <!-- FOOTER                                      -->
-  <!-- ═══════════════════════════════════════════ -->
-  <footer class="footer">
-    <p>Life Dashboard &copy; 2026 — Muhammad Deryl Fabiensyah</p>
-  </footer>
 
   <!-- JavaScript -->
   <script src="js/app.js"></script>
