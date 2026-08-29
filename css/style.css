@@ -18,9 +18,9 @@
   --text-secondary: #555770;
   --text-muted: #8e90a6;
 
-  --accent: #6C63FF;
-  --accent-hover: #5a52e0;
-  --accent-light: rgba(108, 99, 255, 0.1);
+  --accent: #FF7043;
+  --accent-hover: #F05E30;
+  --accent-light: rgba(255, 112, 67, 0.12);
 
   --success: #27ae60;
   --warning: #f39c12;
@@ -45,19 +45,19 @@
 
 /* ── Dark Theme ── */
 [data-theme="dark"] {
-  --bg-primary: #0f0f1a;
-  --bg-secondary: #1a1a2e;
-  --card-bg: rgba(30, 30, 50, 0.85);
+  --bg-primary: #121217;
+  --bg-secondary: #1c1c24;
+  --card-bg: rgba(32, 32, 42, 0.85);
   --card-border: rgba(255, 255, 255, 0.06);
   --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
 
-  --text-primary: #e8e8f0;
-  --text-secondary: #a0a0b8;
-  --text-muted: #6e6e8a;
+  --text-primary: #f0ede8;
+  --text-secondary: #aba7a0;
+  --text-muted: #78746e;
 
-  --accent: #7C73FF;
-  --accent-hover: #6b62ee;
-  --accent-light: rgba(124, 115, 255, 0.15);
+  --accent: #FF8A50;
+  --accent-hover: #FF7533;
+  --accent-light: rgba(255, 138, 80, 0.18);
 
   --input-bg: #1e1e36;
   --input-border: #2e2e4a;
@@ -227,7 +227,7 @@ ul {
   letter-spacing: -2px;
   line-height: 1;
   margin-bottom: 10px;
-  background: linear-gradient(135deg, var(--accent), #a78bfa);
+  background: linear-gradient(135deg, var(--accent), #FFA726);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -554,7 +554,7 @@ ul {
 .link-item:hover {
   transform: translateY(-3px);
   background: var(--accent-light);
-  box-shadow: 0 6px 16px rgba(108, 99, 255, 0.15);
+  box-shadow: 0 6px 16px rgba(255, 112, 67, 0.2);
 }
 
 .link-item img {
